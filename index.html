@@ -384,8 +384,8 @@ function buildParts(root) {
   }
   return parts;
 }
-async function loadModel(url) {
-  const gltf = await loader.loadAsync(url);
+async function loadModel(url, onProgress) {
+  const gltf = await loader.loadAsync(url, onProgress);
   const root = gltf.scene;
   root.traverse((o) => {
     if (!o.isMesh) return;
@@ -651,6 +651,13 @@ function renderStatus() {
     : `v<b>${s.version}</b> · ${esc(s.time)} · build gagal, model lama tetap tampil · ${state.parts.length} bagian${hov}`;
 }
 
+// First load only: a slow connection can take many seconds for the GLB.
+// Show MB only, because a gzip response makes e.total smaller than e.loaded.
+function showLoading(e) {
+  if (state.parts.length) return;
+  $('status').textContent = `Memuat model… ${(e.loaded / 1048576).toFixed(1)} MB`;
+}
+
 // ---------------------------------------------------------------- poll loop
 let polling = false;
 async function poll() {
@@ -663,7 +670,7 @@ async function poll() {
       state.lastStatus = s;
       if (s.ok) {
         try {
-          const [root, text] = await Promise.all([loadModel(`${s.model}?v=${s.version}`), fetchInfoText()]);
+          const [root, text] = await Promise.all([loadModel(`${s.model}?v=${s.version}`, showLoading), fetchInfoText()]);
           if (text !== state.infoText) applyInfoText(text);   // before swap so groups/info are ready
           swapModel(root);
           $('err').style.display = 'none';
