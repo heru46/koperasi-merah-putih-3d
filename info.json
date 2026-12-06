@@ -1,0 +1,1370 @@
+{
+ "groups": [
+  {
+   "id": "tapak",
+   "label": "Tapak & parkir"
+  },
+  {
+   "id": "lantai",
+   "label": "Lantai"
+  },
+  {
+   "id": "struktur",
+   "label": "Struktur baja & beton"
+  },
+  {
+   "id": "dinding",
+   "label": "Dinding bata ringan"
+  },
+  {
+   "id": "cladding",
+   "label": "Zincalume & wirenet"
+  },
+  {
+   "id": "kusen",
+   "label": "Kusen, pintu, jendela"
+  },
+  {
+   "id": "plafond",
+   "label": "Plafond"
+  },
+  {
+   "id": "rangka_atap",
+   "label": "Rangka atap WF + gording"
+  },
+  {
+   "id": "atap",
+   "label": "Penutup atap"
+  },
+  {
+   "id": "kanopi",
+   "label": "Kanopi & signage"
+  },
+  {
+   "id": "utilitas",
+   "label": "Lampu & utilitas"
+  },
+  {
+   "id": "perabot",
+   "label": "Perabot"
+  },
+  {
+   "id": "gudang",
+   "label": "Gudang & bongkar muat"
+  }
+ ],
+ "parts": {
+  "tanah": {
+   "title": "Halaman tanah berumput",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 03/ARS Rencana tapak",
+   "material": "Tanah urug, rumput",
+   "dims": "Elevasi bahu jalan -0.40",
+   "desc": "Permukaan tapak di luar bangunan. Batas tapak tidak tercantum di DED; ukuran halaman adalah asumsi model."
+  },
+  "jalan_desa": {
+   "title": "Jalan desa",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 03/ARS Rencana tapak",
+   "material": "Aspal, cat marka",
+   "dims": "Lebar 6.50 m (asumsi)",
+   "desc": "Jalan di depan tapak. Lebar jalan tidak tercantum di DED."
+  },
+  "marka_jalan": {
+   "title": "Jalan desa",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 03/ARS Rencana tapak",
+   "material": "Aspal, cat marka",
+   "dims": "Lebar 6.50 m (asumsi)",
+   "desc": "Jalan di depan tapak. Lebar jalan tidak tercantum di DED."
+  },
+  "parkir": {
+   "title": "Parkir paving",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 03/ARS Rencana tapak",
+   "material": "Paving block",
+   "dims": "Kedalaman 6.69 m, elevasi -0.30",
+   "desc": "Area parkir muka. 8 petak mobil 2.50 m, 1 petak difabel, parkir motor di sisi kiri."
+  },
+  "grassblock": {
+   "title": "Grassblock",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 03/ARS Rencana tapak",
+   "material": "Grassblock beton",
+   "dims": "Lebar 0.75 m",
+   "desc": "Jalur resapan di tepi kiri dan kanan parkir."
+  },
+  "marka_parkir": {
+   "title": "Marka parkir",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 03/ARS Rencana tapak",
+   "material": "Cat marka putih",
+   "dims": "Petak mobil 2.50 × 5.00 m",
+   "desc": "Garis petak mobil dan motor."
+  },
+  "marka_difabel": {
+   "title": "Petak parkir difabel",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 03/ARS Rencana tapak",
+   "material": "Cat biru",
+   "dims": "2.30 × 4.80 m",
+   "desc": "Petak parkir difabel di petak pertama."
+  },
+  "rabat_beton": {
+   "title": "Rabat beton muka",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 03/ARS Rencana tapak",
+   "material": "Beton rabat",
+   "dims": "Lebar 0.80 m, elevasi -0.15",
+   "desc": "Jalur rabat antara teras dan parkir. Saluran buis Ø20 di bawahnya tidak dimodelkan."
+  },
+  "rabat_keliling": {
+   "title": "Rabat keliling",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 03/ARS Rencana tapak",
+   "material": "Beton rabat",
+   "dims": "Lebar 1.00 m",
+   "desc": "Rabat di sisi kiri, kanan, dan belakang bangunan."
+  },
+  "teras": {
+   "title": "Teras muka",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 15/ARS Pola lantai",
+   "material": "Keramik K2 unpolished",
+   "dims": "Lebar 0.90 m, elevasi -0.02",
+   "desc": "Teras di bawah kanopi, sepanjang as 1–8."
+  },
+  "ramp": {
+   "title": "Ramp bongkar muat",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 07/ARS Potongan, 03/ARS Rencana tapak",
+   "material": "Beton rabat",
+   "dims": "Kemiringan ±3 %, as 8–9",
+   "desc": "Ramp dari parkir (-0.30) ke lantai bongkar muat. Bagian luar memakai kemiringan 3 %."
+  },
+  "tps": {
+   "title": "TPS 3 jenis",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 03/ARS Rencana tapak",
+   "material": "Bak sampah plastik",
+   "dims": "0.50 × 0.45 × 0.80 m ×3",
+   "desc": "Tempat sampah organik, non-organik, dan B3 di muka kiri."
+  },
+  "titik_kumpul": {
+   "title": "Rambu titik kumpul",
+   "group": "tapak",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 32/ARS Jalur evakuasi",
+   "material": "Pelat besi cat hijau",
+   "dims": "Panel 0.60 × 0.60 m, tinggi 2.20 m",
+   "desc": "Dua rambu titik kumpul evakuasi di area parkir."
+  },
+  "lantai_gudang_besar": {
+   "title": "Lantai gudang (floor hardener)",
+   "group": "lantai",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 15/ARS Pola lantai",
+   "material": "Beton + floor hardener",
+   "dims": "Elevasi -0.02",
+   "desc": "Pelat lantai gudang besar dan dasar seluruh bangunan."
+  },
+  "lantai_k1": {
+   "title": "Lantai keramik K1",
+   "group": "lantai",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 15/ARS Pola lantai",
+   "material": "Keramik K1 polished 60×60",
+   "dims": "Elevasi ±0.00",
+   "desc": "Lantai R. tunggu, R. praktek, gerai, dan gudang pupuk."
+  },
+  "lantai_k2": {
+   "title": "Lantai keramik K2 basah",
+   "group": "lantai",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 15/ARS Pola lantai, 28/ARS Lavatory",
+   "material": "Keramik K2 unpolished",
+   "dims": "Elevasi ±0.00 (model)",
+   "desc": "Lantai toilet dan wudhu. Penurunan lantai basah tidak dimodelkan."
+  },
+  "lantai_musholla": {
+   "title": "Lantai musholla",
+   "group": "lantai",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 15/ARS Pola lantai",
+   "material": "Keramik + karpet",
+   "dims": "Elevasi +0.05",
+   "desc": "Lantai musholla dengan karpet."
+  },
+  "pedestal": {
+   "title": "Pedestal beton",
+   "group": "struktur",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 13/STR Detail pedestal",
+   "material": "Beton bertulang",
+   "dims": "0.30 × 0.40 m, sampai +0.50",
+   "desc": "Pedestal di kaki tiap kolom baja. Pondasi footplat -1.50 tidak dimodelkan."
+  },
+  "kolom_wf": {
+   "title": "Kolom K1 WF 250",
+   "group": "struktur",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 04/STR Denah kolom, 13/STR Portal",
+   "material": "Baja WF 250×125×6×9",
+   "dims": "Tinggi +0.50 s.d. +4.76; kolom gunungan s.d. bawah rafter",
+   "desc": "Kolom portal di as A dan E (9 buah per as) dan kolom gunungan di as 1 dan 9."
+  },
+  "ring_balk": {
+   "title": "Ring balk baja",
+   "group": "struktur",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 07–08/STR Denah ringbalk",
+   "material": "Baja 150×75",
+   "dims": "Elevasi +4.62 s.d. +4.77",
+   "desc": "Balok keliling di bidang dinding, di bawah kaki rafter."
+  },
+  "balok_ramp": {
+   "title": "Balok ambang ramp",
+   "group": "struktur",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 05/ARS Tampak depan",
+   "material": "Baja 150×75",
+   "dims": "4.80 m, +3.85 s.d. +4.00",
+   "desc": "Balok di atas bukaan ramp bongkar muat (as 8–9)."
+  },
+  "plat_beton": {
+   "title": "Pelat beton toren",
+   "group": "struktur",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 09/STR Pelat lantai",
+   "material": "Beton bertulang 120 mm",
+   "dims": "Elevasi +2.70",
+   "desc": "Pelat di atas toilet, wudhu, dan musholla. Pelat ini menahan 2 toren air."
+  },
+  "dinding_luar": {
+   "title": "Dinding luar bata ringan",
+   "group": "dinding",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 25/ARS Finishing dinding",
+   "material": "Bata ringan 100 mm, plester aci, cat eksterior",
+   "dims": "Muka & samping s.d. +3.10, belakang s.d. +2.00",
+   "desc": "Dinding keliling. Bukaan kusen muka, roster toilet, BV2 R. praktek, dan RT ruang gas."
+  },
+  "dinding_dalam": {
+   "title": "Dinding dalam bata ringan",
+   "group": "dinding",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 25/ARS Finishing dinding",
+   "material": "Bata ringan, cat interior",
+   "dims": "Tinggi s.d. +3.10; dinding as B ramp s.d. +4.55",
+   "desc": "Partisi R. tunggu, R. praktek, gerai, gudang pupuk, dan dinding ramp."
+  },
+  "dinding_basah": {
+   "title": "Dinding area basah",
+   "group": "dinding",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 28/ARS Lavatory",
+   "material": "Bata ringan + keramik dinding",
+   "dims": "Tinggi +2.70",
+   "desc": "Dinding toilet, wudhu, musholla, dan ruang gas."
+  },
+  "roster": {
+   "title": "Roster beton BV & RT",
+   "group": "dinding",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18/ARS Denah kusen",
+   "material": "Roster beton",
+   "dims": "BV 0.80 × 0.20 m (+1.65); RT 0.80 × 0.20 m (+0.10)",
+   "desc": "Ventilasi toilet di dinding belakang dan ventilasi rendah ruang gas."
+  },
+  "dinding_zincalume": {
+   "title": "Dinding zincalume",
+   "group": "cladding",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 26–27/ARS Tampak finishing",
+   "material": "Zincalume cat 0.35 mm",
+   "dims": "Belakang +2.00 s.d. +4.64; samping +3.10 s.d. +4.64",
+   "desc": "Penutup dinding atas di luar kolom. Warna adalah asumsi model."
+  },
+  "rusuk_zincalume": {
+   "title": "Rusuk zincalume dinding",
+   "group": "cladding",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 26–27/ARS Tampak finishing",
+   "material": "Zincalume",
+   "dims": "Jarak rusuk 0.25 m",
+   "desc": "Profil gelombang lembaran dinding."
+  },
+  "rangka_dinding": {
+   "title": "Rangka hollow dinding",
+   "group": "cladding",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 26/ARS Tampak finishing",
+   "material": "Hollow 40×40",
+   "dims": "Di 0.145 m di luar as",
+   "desc": "Rangka penumpu lembaran zincalume."
+  },
+  "wirenet": {
+   "title": "Pita wirenet galvanis",
+   "group": "cladding",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 31–32/ARS Detail wirenet",
+   "material": "Wirenet galvanis",
+   "dims": "Tinggi 0.50 m, +4.64 s.d. +5.14",
+   "desc": "Pita ventilasi keliling di bawah list plank. Pita samping mengikuti garis bawah gording."
+  },
+  "gunungan": {
+   "title": "Gunungan zincalume",
+   "group": "cladding",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 06/ARS Tampak samping",
+   "material": "Zincalume cat",
+   "dims": "+5.14 s.d. ±8.52",
+   "desc": "Penutup segitiga di sisi as 1 dan as 9."
+  },
+  "rusuk_gunungan": {
+   "title": "Rusuk gunungan",
+   "group": "cladding",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 06/ARS Tampak samping",
+   "material": "Zincalume",
+   "dims": "Jarak 0.25 m",
+   "desc": "Profil gelombang gunungan."
+  },
+  "rafter_wf": {
+   "title": "Rafter portal WF 250",
+   "group": "rangka_atap",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 13/STR Portal",
+   "material": "Baja WF 250×125×6×9",
+   "dims": "Kemiringan 19°, overstek 0.94 m",
+   "desc": "Rafter portal di 9 as. Haunch, bracing, dan sagrod tidak dimodelkan."
+  },
+  "gording": {
+   "title": "Gording CNP 150",
+   "group": "rangka_atap",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 12/STR Gording",
+   "material": "Baja C 150×65×20×2.6",
+   "dims": "Jarak ±1.06 m",
+   "desc": "11 gording per lereng."
+  },
+  "atap": {
+   "title": "Penutup atap zincalume",
+   "group": "atap",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 04/ARS Denah atap, 12/ARS Rencana atap",
+   "material": "Zincalume 0.40 mm cat",
+   "dims": "Puncak +8.72, kemiringan 19°",
+   "desc": "Atap pelana dengan overstek 0.94 m. Warna merah adalah asumsi model."
+  },
+  "rusuk_atap": {
+   "title": "Rusuk atap",
+   "group": "atap",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 13/ARS Detail atap",
+   "material": "Zincalume",
+   "dims": "Jarak 0.25 m",
+   "desc": "Profil gelombang atap."
+  },
+  "nok": {
+   "title": "Nok atap",
+   "group": "atap",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 13/ARS Detail atap",
+   "material": "Zincalume",
+   "dims": "Lebar 0.90 m",
+   "desc": "Penutup bubungan."
+  },
+  "talang": {
+   "title": "Talang + list plank",
+   "group": "atap",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 13/ARS Detail atap",
+   "material": "Zincalume",
+   "dims": "0.30 × 0.47 m, puncak +5.14",
+   "desc": "Talang kotak di muka dan belakang. Sisi luarnya menjadi list plank."
+  },
+  "lisplang": {
+   "title": "Lisplang samping",
+   "group": "atap",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 06/ARS Tampak samping",
+   "material": "Zincalume",
+   "dims": "Tinggi 0.25 m",
+   "desc": "Penutup tepi atap di sisi gunungan."
+  },
+  "plafond_overstek": {
+   "title": "Plafond overstek",
+   "group": "plafond",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 16/ARS Denah plafond",
+   "material": "Gypsum MR",
+   "dims": "Lebar 0.70 m, +4.55",
+   "desc": "Plafond di bawah overstek muka dan belakang."
+  },
+  "plafond_g": {
+   "title": "Plafond gypsum",
+   "group": "plafond",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 16–17/ARS Denah/detail plafond",
+   "material": "Gypsum 9 mm cat",
+   "dims": "+3.00; ramp +4.00",
+   "desc": "Plafond R. tunggu, R. praktek, gerai, gudang pupuk, dan ramp. Gudang besar tanpa plafond."
+  },
+  "plafond_gmr": {
+   "title": "Plafond GMR",
+   "group": "plafond",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 16/ARS Denah plafond",
+   "material": "Gypsum moisture resistant",
+   "dims": "+2.50",
+   "desc": "Plafond toilet dan wudhu."
+  },
+  "rangka_kanopi": {
+   "title": "Rangka kanopi",
+   "group": "kanopi",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 11/STR Denah canopy",
+   "material": "Hollow 50×100 + 30×30",
+   "dims": "Lebar 1.85 m",
+   "desc": "Siku kanopi di tiap as 1–7."
+  },
+  "gording_kanopi": {
+   "title": "Gording kanopi",
+   "group": "kanopi",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 11/STR Denah canopy",
+   "material": "Hollow 40×40",
+   "dims": "3 baris",
+   "desc": "Penumpu lembaran kanopi."
+  },
+  "atap_kanopi": {
+   "title": "Atap kanopi",
+   "group": "kanopi",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 05/ARS Tampak depan",
+   "material": "Zincalume cat",
+   "dims": "Kemiringan 19°, ujung ±+2.73",
+   "desc": "Kanopi muka as 1–7."
+  },
+  "lis_kanopi": {
+   "title": "Lis kanopi",
+   "group": "kanopi",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 05/ARS Tampak depan",
+   "material": "Zincalume",
+   "dims": "Tinggi 0.15 m",
+   "desc": "Penutup ujung kanopi."
+  },
+  "logo_rumah": {
+   "title": "Logo KOPDESKEL",
+   "group": "kanopi",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 30–31/ARS Detail signage",
+   "material": "Akrilik 3 mm + neon box",
+   "dims": "±1.64 × 1.14 m",
+   "desc": "Logo rumah dengan bendera dan teks KOP DES KEL di dinding gudang pupuk."
+  },
+  "logo_teks": {
+   "title": "Logo KOPDESKEL",
+   "group": "kanopi",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 30–31/ARS Detail signage",
+   "material": "Akrilik 3 mm + neon box",
+   "dims": "±1.64 × 1.14 m",
+   "desc": "Logo rumah dengan bendera dan teks KOP DES KEL di dinding gudang pupuk."
+  },
+  "teks_koperasi": {
+   "title": "Huruf KOPERASI",
+   "group": "kanopi",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 30/ARS Detail signage",
+   "material": "Akrilik hitam",
+   "dims": "Lebar ±0.85 m",
+   "desc": "Huruf timbul di bawah logo."
+  },
+  "teks_merah_putih": {
+   "title": "Huruf MERAH PUTIH",
+   "group": "kanopi",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 30/ARS Detail signage",
+   "material": "Akrilik merah",
+   "dims": "Lebar ±1.88 m",
+   "desc": "Huruf timbul di bawah KOPERASI."
+  },
+  "kusen_pj": {
+   "title": "Kusen PJ-1 / PJ-2",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18–19/ARS Kusen",
+   "material": "Aluminium 4\" powder coating",
+   "dims": "2.95 × 2.50 m",
+   "desc": "Pintu-jendela muka: 2 kaca mati samping 0.57 m, pintu ganda 1.60 × 2.10 m, boven 0.25 m. PJ-2 di as 1–2, PJ-1 di as 5–6."
+  },
+  "daun_pintu_pj": {
+   "title": "Daun pintu kaca PJ",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 19/ARS Detail pintu",
+   "material": "Aluminium + kaca 8 mm",
+   "dims": "0.77 × 2.08 m ×2",
+   "desc": "Daun pintu ganda gerai dan pendaftaran."
+  },
+  "kusen_j1": {
+   "title": "Kusen J1",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18/ARS Kusen",
+   "material": "Aluminium 4\"",
+   "dims": "2.96 × 2.50 m",
+   "desc": "Jendela kaca mati 4 lajur dengan boven. Di as 2–5 dan 6–7."
+  },
+  "kaca_pj": {
+   "title": "Kaca 8 mm",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18/ARS Kusen",
+   "material": "Kaca bening 8 mm",
+   "dims": "Tinggi 2.10 m",
+   "desc": "Kaca etalase muka."
+  },
+  "kaca_j1": {
+   "title": "Kaca 8 mm",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18/ARS Kusen",
+   "material": "Kaca bening 8 mm",
+   "dims": "Tinggi 2.10 m",
+   "desc": "Kaca etalase muka."
+  },
+  "kaca_boven": {
+   "title": "Kaca boven 5 mm",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18/ARS Kusen",
+   "material": "Kaca 5 mm",
+   "dims": "Tinggi 0.25–0.32 m",
+   "desc": "Kaca boven di atas pintu dan jendela."
+  },
+  "kaca_boven_p1": {
+   "title": "Kaca boven 5 mm",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18/ARS Kusen",
+   "material": "Kaca 5 mm",
+   "dims": "Tinggi 0.25–0.32 m",
+   "desc": "Kaca boven di atas pintu dan jendela."
+  },
+  "kaca_bv2": {
+   "title": "Kaca boven 5 mm",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18/ARS Kusen",
+   "material": "Kaca 5 mm",
+   "dims": "Tinggi 0.25–0.32 m",
+   "desc": "Kaca boven di atas pintu dan jendela."
+  },
+  "sticker_merah": {
+   "title": "Cutting sticker",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 05/ARS Tampak depan",
+   "material": "Sticker merah dan abu",
+   "dims": "Pita +1.10 s.d. +1.40",
+   "desc": "Pita stiker di kaca muka."
+  },
+  "sticker_abu": {
+   "title": "Cutting sticker",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 05/ARS Tampak depan",
+   "material": "Sticker merah dan abu",
+   "dims": "Pita +1.10 s.d. +1.40",
+   "desc": "Pita stiker di kaca muka."
+  },
+  "gagang": {
+   "title": "Gagang pintu",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 19/ARS Detail pintu",
+   "material": "Stainless",
+   "dims": "0.35 m",
+   "desc": "Gagang tarik daun pintu kaca."
+  },
+  "pintu_harmonika_fd2": {
+   "title": "Pintu harmonika Fd2",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18/ARS Kusen",
+   "material": "Besi cat",
+   "dims": "3.20 × 2.50 m ×6",
+   "desc": "Pintu lipat pengaman di luar kusen muka. Model menampilkan posisi terbuka."
+  },
+  "kusen_p1": {
+   "title": "Pintu P1",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 20/ARS Detail pintu",
+   "material": "Aluminium + engineering door",
+   "dims": "0.98 × 2.50 m",
+   "desc": "Pintu R. praktek dan pintu gerai ke gudang."
+  },
+  "daun_pintu_p1": {
+   "title": "Pintu P1",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 20/ARS Detail pintu",
+   "material": "Aluminium + engineering door",
+   "dims": "0.98 × 2.50 m",
+   "desc": "Pintu R. praktek dan pintu gerai ke gudang."
+  },
+  "kusen_p2": {
+   "title": "Pintu P2 toilet",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 21/ARS Detail pintu",
+   "material": "uPVC",
+   "dims": "0.78 × 2.14 m",
+   "desc": "Pintu toilet dengan kisi bawah."
+  },
+  "daun_pintu_p2": {
+   "title": "Pintu P2 toilet",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 21/ARS Detail pintu",
+   "material": "uPVC",
+   "dims": "0.78 × 2.14 m",
+   "desc": "Pintu toilet dengan kisi bawah."
+  },
+  "louvre_p2": {
+   "title": "Pintu P2 toilet",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 21/ARS Detail pintu",
+   "material": "uPVC",
+   "dims": "0.78 × 2.14 m",
+   "desc": "Pintu toilet dengan kisi bawah."
+  },
+  "kusen_musholla": {
+   "title": "Kusen pintu musholla",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18/ARS Kusen",
+   "material": "Aluminium",
+   "dims": "0.80 × 2.10 m",
+   "desc": "Bukaan musholla di sisi gudang."
+  },
+  "kusen_p3": {
+   "title": "Pintu besi P3",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 22/ARS Detail pintu",
+   "material": "Besi cat",
+   "dims": "1.30 × 2.50 m",
+   "desc": "Pintu gudang pupuk ke ramp."
+  },
+  "daun_pintu_p3": {
+   "title": "Pintu besi P3",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 22/ARS Detail pintu",
+   "material": "Besi cat",
+   "dims": "1.30 × 2.50 m",
+   "desc": "Pintu gudang pupuk ke ramp."
+  },
+  "wiremesh_m8": {
+   "title": "Panel wiremesh M8",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 23/ARS Detail pintu",
+   "material": "Wiremesh M8 + hollow",
+   "dims": "3.20 × 1.48 m di atas dinding 1.00 m",
+   "desc": "Dinding berventilasi gudang pupuk di as 8."
+  },
+  "folding_door_fd1": {
+   "title": "Folding door Fd1",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 24/ARS Detail pintu",
+   "material": "Besi cat",
+   "dims": "4.00 × 4.00 m",
+   "desc": "Pintu lipat ramp ke gudang besar (as B). Model menampilkan posisi tertutup."
+  },
+  "teralis_pb": {
+   "title": "Teralis PB ruang gas",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18/ARS Kusen",
+   "material": "Hollow 50×50 + besi",
+   "dims": "4.45 × 2.80 m",
+   "desc": "Sekat teralis ruang gas & galon di sisi gudang."
+  },
+  "kusen_bv2": {
+   "title": "Kusen BV2",
+   "group": "kusen",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 18/ARS Kusen",
+   "material": "Aluminium",
+   "dims": "0.775 × 0.35 m, +2.15",
+   "desc": "Boven ventilasi R. praktek."
+  },
+  "lampu_panel": {
+   "title": "Lampu panel LED",
+   "group": "utilitas",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 14/ARS Titik lampu",
+   "material": "Panel LED",
+   "dims": "0.60 × 0.60 m",
+   "desc": "Lampu plafond ruang. Jumlah titik disederhanakan."
+  },
+  "lampu_highbay": {
+   "title": "Lampu high bay",
+   "group": "utilitas",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 14/ARS Titik lampu",
+   "material": "LED high bay",
+   "dims": "Ø0.56 m, gantung +4.50",
+   "desc": "9 lampu gantung di gudang besar."
+  },
+  "kabel_lampu": {
+   "title": "Lampu high bay",
+   "group": "utilitas",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 14/ARS Titik lampu",
+   "material": "LED high bay",
+   "dims": "Ø0.56 m, gantung +4.50",
+   "desc": "9 lampu gantung di gudang besar."
+  },
+  "toren_air": {
+   "title": "Toren air",
+   "group": "utilitas",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 28/ARS Lavatory",
+   "material": "Tangki PE",
+   "dims": "Ø1.10 × 1.20 m ×2",
+   "desc": "Toren di atas pelat +2.70."
+  },
+  "ac_outdoor": {
+   "title": "Outdoor AC",
+   "group": "utilitas",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Unit AC",
+   "dims": "0.80 × 0.30 × 0.60 m",
+   "desc": "Unit luar AC di dinding kiri R. tunggu."
+  },
+  "rak_gondola": {
+   "title": "Rak gondola",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Rak besi",
+   "dims": "2.40 × 0.70 × 1.55 m",
+   "desc": "6 rak pulau gerai (3 × 2)."
+  },
+  "produk_merah": {
+   "title": "Barang dagangan",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Ilustrasi",
+   "dims": "—",
+   "desc": "Barang di rak dan chiller, hanya ilustrasi."
+  },
+  "produk_kuning": {
+   "title": "Barang dagangan",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Ilustrasi",
+   "dims": "—",
+   "desc": "Barang di rak dan chiller, hanya ilustrasi."
+  },
+  "produk_hijau": {
+   "title": "Barang dagangan",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Ilustrasi",
+   "dims": "—",
+   "desc": "Barang di rak dan chiller, hanya ilustrasi."
+  },
+  "minuman": {
+   "title": "Barang dagangan",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Ilustrasi",
+   "dims": "—",
+   "desc": "Barang di rak dan chiller, hanya ilustrasi."
+  },
+  "rak_dinding": {
+   "title": "Rak dinding",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Rak besi",
+   "dims": "Tinggi 2.05 m",
+   "desc": "Rak di dinding belakang gerai dan di samping kasir."
+  },
+  "chiller": {
+   "title": "Chiller minuman",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Lemari pendingin",
+   "dims": "0.75 × 1.30 × 2.00 m ×4",
+   "desc": "Chiller di dinding kiri gerai."
+  },
+  "pintu_chiller": {
+   "title": "Chiller minuman",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Lemari pendingin",
+   "dims": "0.75 × 1.30 × 2.00 m ×4",
+   "desc": "Chiller di dinding kiri gerai."
+  },
+  "rak_chiller": {
+   "title": "Chiller minuman",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Lemari pendingin",
+   "dims": "0.75 × 1.30 × 2.00 m ×4",
+   "desc": "Chiller di dinding kiri gerai."
+  },
+  "counter_kasir": {
+   "title": "Meja kasir & simpan pinjam",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "HPL + top granit",
+   "dims": "Tinggi 1.00 m",
+   "desc": "Kasir di muka kanan gerai, konter simpan pinjam di belakang kanan."
+  },
+  "top_counter": {
+   "title": "Meja kasir & simpan pinjam",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "HPL + top granit",
+   "dims": "Tinggi 1.00 m",
+   "desc": "Kasir di muka kanan gerai, konter simpan pinjam di belakang kanan."
+  },
+  "monitor_kasir": {
+   "title": "Meja kasir & simpan pinjam",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "HPL + top granit",
+   "dims": "Tinggi 1.00 m",
+   "desc": "Kasir di muka kanan gerai, konter simpan pinjam di belakang kanan."
+  },
+  "meja_display": {
+   "title": "Meja display bundar",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Rak display",
+   "dims": "Ø1.30 m",
+   "desc": "Display promo di dekat kasir."
+  },
+  "meja_kerja": {
+   "title": "Meja kerja",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Kayu",
+   "dims": "Tinggi 0.76 m",
+   "desc": "Meja simpan pinjam, pendaftaran, dan R. praktek."
+  },
+  "kursi": {
+   "title": "Kursi",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Rangka besi + jok",
+   "dims": "0.45 × 0.45 m",
+   "desc": "Kursi petugas dan tamu."
+  },
+  "bangku_tunggu": {
+   "title": "Bangku tunggu",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Bangku besi",
+   "dims": "1.70 m",
+   "desc": "Bangku R. tunggu."
+  },
+  "ranjang_periksa": {
+   "title": "Ranjang periksa & lemari",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "—",
+   "dims": "0.80 × 1.90 m",
+   "desc": "Perabot R. praktek (klinik desa)."
+  },
+  "lemari_praktek": {
+   "title": "Ranjang periksa & lemari",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "—",
+   "dims": "0.80 × 1.90 m",
+   "desc": "Perabot R. praktek (klinik desa)."
+  },
+  "wastafel": {
+   "title": "Sanitair",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 28/ARS Lavatory",
+   "material": "Porselen, stainless",
+   "dims": "—",
+   "desc": "Wastafel R. praktek, kran wudhu (5), kloset jongkok (2)."
+  },
+  "kran_wudhu": {
+   "title": "Sanitair",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 28/ARS Lavatory",
+   "material": "Porselen, stainless",
+   "dims": "—",
+   "desc": "Wastafel R. praktek, kran wudhu (5), kloset jongkok (2)."
+  },
+  "kloset_jongkok": {
+   "title": "Sanitair",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 28/ARS Lavatory",
+   "material": "Porselen, stainless",
+   "dims": "—",
+   "desc": "Wastafel R. praktek, kran wudhu (5), kloset jongkok (2)."
+  },
+  "tabung_lpg": {
+   "title": "Tabung LPG & galon",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Ilustrasi",
+   "dims": "—",
+   "desc": "Stok ruang gas & galon."
+  },
+  "galon": {
+   "title": "Tabung LPG & galon",
+   "group": "perabot",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Ilustrasi",
+   "dims": "—",
+   "desc": "Stok ruang gas & galon."
+  },
+  "palet": {
+   "title": "Palet kayu",
+   "group": "gudang",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Kayu",
+   "dims": "1.20 × 1.00 m",
+   "desc": "Palet di zona penyimpanan gudang besar dan gudang pupuk."
+  },
+  "karung_pupuk": {
+   "title": "Karung pupuk",
+   "group": "gudang",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Ilustrasi",
+   "dims": "—",
+   "desc": "Stok pupuk di gudang pupuk dan zona depan gudang."
+  },
+  "karung_beras": {
+   "title": "Karung beras",
+   "group": "gudang",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Ilustrasi",
+   "dims": "—",
+   "desc": "Stok sembako di zona penyimpanan."
+  },
+  "marka_gudang": {
+   "title": "Marka zona gudang",
+   "group": "gudang",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Cat kuning",
+   "dims": "—",
+   "desc": "Batas zona penyimpanan."
+  },
+  "truk": {
+   "title": "Truk boks",
+   "group": "gudang",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Ilustrasi",
+   "dims": "2.40 × 8.20 m",
+   "desc": "Posisi truk bongkar muat di gudang besar sesuai gambar denah."
+  },
+  "roda_truk": {
+   "title": "Truk boks",
+   "group": "gudang",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Ilustrasi",
+   "dims": "2.40 × 8.20 m",
+   "desc": "Posisi truk bongkar muat di gudang besar sesuai gambar denah."
+  },
+  "kaca_truk": {
+   "title": "Truk boks",
+   "group": "gudang",
+   "ded": "DED PU Kepmen 1342/KPTS/M/2025 · 02/ARS Denah",
+   "material": "Ilustrasi",
+   "dims": "2.40 × 8.20 m",
+   "desc": "Posisi truk bongkar muat di gudang besar sesuai gambar denah."
+  },
+  "kredit_panel": {
+   "title": "Panel kredit",
+   "material": "Panel hitam",
+   "group": "kanopi",
+   "ded": "Tambahan pada model (bukan bagian DED PU)",
+   "dims": "Panel 2.40 × 0.40 m, +0.22 s.d. +0.62",
+   "desc": "Kredit pembuat model 3D di bawah huruf MERAH PUTIH, dinding gudang pupuk (as 7–8)."
+  },
+  "kredit_teks": {
+   "title": "Kredit © herujoko",
+   "material": "Huruf timbul kuning menyala (neon)",
+   "group": "kanopi",
+   "ded": "Tambahan pada model (bukan bagian DED PU)",
+   "dims": "Panel 2.40 × 0.40 m, +0.22 s.d. +0.62",
+   "desc": "Kredit pembuat model 3D di bawah huruf MERAH PUTIH, dinding gudang pupuk (as 7–8)."
+  }
+ },
+ "dimensions": [
+  {
+   "a": [
+    0,
+    -2.7,
+    -0.25
+   ],
+   "b": [
+    30,
+    -2.7,
+    -0.25
+   ],
+   "label": "30.00 m (as 1–9)",
+   "group": "denah"
+  },
+  {
+   "a": [
+    0,
+    -2.3,
+    -0.25
+   ],
+   "b": [
+    3.5,
+    -2.3,
+    -0.25
+   ],
+   "label": "3.50",
+   "group": "denah"
+  },
+  {
+   "a": [
+    3.5,
+    -2.3,
+    -0.25
+   ],
+   "b": [
+    7,
+    -2.3,
+    -0.25
+   ],
+   "label": "3.50",
+   "group": "denah"
+  },
+  {
+   "a": [
+    21,
+    -2.3,
+    -0.25
+   ],
+   "b": [
+    25,
+    -2.3,
+    -0.25
+   ],
+   "label": "4.00",
+   "group": "denah"
+  },
+  {
+   "a": [
+    25,
+    -2.3,
+    -0.25
+   ],
+   "b": [
+    30,
+    -2.3,
+    -0.25
+   ],
+   "label": "5.00",
+   "group": "denah"
+  },
+  {
+   "a": [
+    31.5,
+    0,
+    0
+   ],
+   "b": [
+    31.5,
+    20,
+    0
+   ],
+   "label": "20.00 m (as A–E)",
+   "group": "denah"
+  },
+  {
+   "a": [
+    31.2,
+    0,
+    0
+   ],
+   "b": [
+    31.2,
+    5,
+    0
+   ],
+   "label": "5.00",
+   "group": "denah"
+  },
+  {
+   "a": [
+    -1.5,
+    0,
+    0
+   ],
+   "b": [
+    -1.5,
+    -8.59,
+    -0.3
+   ],
+   "label": "Parkir 8.59 m",
+   "group": "tapak"
+  },
+  {
+   "a": [
+    10.5,
+    -1.85,
+    2.73
+   ],
+   "b": [
+    10.5,
+    0,
+    2.73
+   ],
+   "label": "Kanopi 1.85",
+   "group": "tampak"
+  },
+  {
+   "a": [
+    31.5,
+    -0.94,
+    5.14
+   ],
+   "b": [
+    31.5,
+    -0.94,
+    0
+   ],
+   "label": "List plank +5.14",
+   "group": "tampak"
+  },
+  {
+   "a": [
+    31.8,
+    10,
+    0
+   ],
+   "b": [
+    31.8,
+    10,
+    8.72
+   ],
+   "label": "Puncak atap +8.72",
+   "group": "tampak"
+  },
+  {
+   "a": [
+    31.2,
+    20.2,
+    0
+   ],
+   "b": [
+    31.2,
+    20.2,
+    2.0
+   ],
+   "label": "Bata +2.00",
+   "group": "tampak"
+  },
+  {
+   "a": [
+    -0.4,
+    8,
+    0
+   ],
+   "b": [
+    -0.4,
+    8,
+    3.1
+   ],
+   "label": "Bata +3.10",
+   "group": "tampak"
+  },
+  {
+   "a": [
+    12,
+    3,
+    0
+   ],
+   "b": [
+    12,
+    3,
+    3.0
+   ],
+   "label": "Plafond gerai +3.00",
+   "group": "potongan"
+  },
+  {
+   "a": [
+    27.5,
+    2.5,
+    0
+   ],
+   "b": [
+    27.5,
+    2.5,
+    4.0
+   ],
+   "label": "Plafond ramp +4.00",
+   "group": "potongan"
+  },
+  {
+   "a": [
+    25.5,
+    5.3,
+    0
+   ],
+   "b": [
+    29.5,
+    5.3,
+    0
+   ],
+   "label": "Fd1 4.00 × 4.00",
+   "group": "kusen"
+  },
+  {
+   "a": [
+    0.25,
+    -0.3,
+    0
+   ],
+   "b": [
+    3.25,
+    -0.3,
+    0
+   ],
+   "label": "PJ-2 2.95",
+   "group": "kusen"
+  },
+  {
+   "a": [
+    30.94,
+    -0.94,
+    4.9
+   ],
+   "b": [
+    30.94,
+    0,
+    4.9
+   ],
+   "label": "Overstek 0.94",
+   "group": "tampak"
+  },
+  {
+   "a": [
+    2.6,
+    14.52,
+    2.82
+   ],
+   "b": [
+    2.6,
+    20,
+    2.82
+   ],
+   "label": "Pelat toren +2.70",
+   "group": "potongan"
+  },
+  {
+   "a": [
+    10,
+    -1.5,
+    4.64
+   ],
+   "b": [
+    10,
+    -1.5,
+    5.14
+   ],
+   "label": "Wirenet 0.50",
+   "group": "tampak"
+  }
+ ],
+ "views": [
+  {
+   "id": "iso",
+   "label": "Perspektif",
+   "target": [
+    15,
+    8,
+    3
+   ],
+   "position": [
+    -14,
+    -26,
+    20
+   ]
+  },
+  {
+   "id": "depan",
+   "label": "Tampak depan",
+   "target": [
+    15,
+    2,
+    3
+   ],
+   "position": [
+    15,
+    -30,
+    5
+   ]
+  },
+  {
+   "id": "belakang",
+   "label": "Tampak belakang",
+   "target": [
+    15,
+    18,
+    3
+   ],
+   "position": [
+    15,
+    48,
+    6
+   ]
+  },
+  {
+   "id": "kiri",
+   "label": "Tampak samping kiri",
+   "target": [
+    0,
+    10,
+    3
+   ],
+   "position": [
+    -30,
+    10,
+    6
+   ]
+  },
+  {
+   "id": "kanan",
+   "label": "Tampak samping kanan",
+   "target": [
+    30,
+    10,
+    3
+   ],
+   "position": [
+    60,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "atas",
+   "label": "Denah (atas)",
+   "target": [
+    15,
+    8,
+    0
+   ],
+   "position": [
+    15,
+    7.9,
+    55
+   ]
+  },
+  {
+   "id": "gerai",
+   "label": "Interior gerai",
+   "target": [
+    13,
+    4,
+    1.2
+   ],
+   "position": [
+    4.5,
+    0.6,
+    2.4
+   ]
+  },
+  {
+   "id": "gudang",
+   "label": "Interior gudang besar",
+   "target": [
+    15,
+    14,
+    1.5
+   ],
+   "position": [
+    3,
+    7,
+    4.2
+   ]
+  },
+  {
+   "id": "ramp",
+   "label": "Ramp bongkar muat",
+   "target": [
+    27.5,
+    3,
+    2
+   ],
+   "position": [
+    27.5,
+    -9,
+    3
+   ]
+  },
+  {
+   "id": "servis",
+   "label": "Toilet, wudhu, musholla",
+   "target": [
+    1.2,
+    16.5,
+    0.8
+   ],
+   "position": [
+    6,
+    13,
+    4
+   ]
+  }
+ ]
+}

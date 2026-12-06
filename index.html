@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma Live — Koperasi Merah Putih</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: #1d2530;
+    background: #dbe9f5; }
+  #gl { position: fixed; inset: 0; display: block; width: 100%; height: 100%; outline: none; }
+  #labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .dimlabel { background: #fffffff0; color: #b3171f; font: 600 12px/1 system-ui, sans-serif; padding: 2px 5px; border-radius: 3px;
+    border: 1px solid #b3171f66; white-space: nowrap; transform: translateY(-10px); }
+
+  #panel { position: fixed; top: 10px; right: 10px; width: 290px; max-height: calc(100vh - 20px); overflow: auto;
+    background: #ffffffec; border-radius: 8px; box-shadow: 0 2px 10px #0003; backdrop-filter: blur(4px); }
+  #panel > header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 12px; background: #1f3a5f; color: #fff; font-weight: 600; cursor: pointer; user-select: none; border-radius: 8px 8px 0 0; }
+  #panel.collapsed { overflow: hidden; }
+  #panel.collapsed > header { border-radius: 8px; }
+  #panel.collapsed > .body { display: none; }
+  section { padding: 8px 12px; border-bottom: 1px solid #0001; }
+  section:last-child { border-bottom: 0; }
+  h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #5a6878; }
+  #info h3 { margin: 0 0 2px; font-size: 15px; }
+  #info .grp { color: #5a6878; font-size: 12px; margin-bottom: 6px; }
+  #info dl { margin: 0; display: grid; grid-template-columns: 70px 1fr; gap: 3px 8px; }
+  #info dt { color: #5a6878; }
+  #info dd { margin: 0; word-break: break-word; }
+  #info .hint { color: #5a6878; }
+  #info .desc { margin: 6px 0 0; }
+  #info .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  label.row { display: flex; align-items: center; gap: 6px; padding: 1px 0; cursor: pointer; }
+  .slider { display: grid; grid-template-columns: 1fr 48px; align-items: center; gap: 6px; margin: 2px 0 6px; }
+  .slider input[type=range] { width: 100%; margin: 0; }
+  .slider output { text-align: right; font-variant-numeric: tabular-nums; color: #5a6878; }
+  button { font: inherit; padding: 4px 9px; border: 1px solid #1f3a5f55; border-radius: 5px; background: #f3f6fa; color: #1d2530; cursor: pointer; }
+  button:hover { background: #e3ebf5; }
+  button.on { background: #1f3a5f; color: #fff; }
+  .btns { display: flex; flex-wrap: wrap; gap: 5px; }
+  select { font: inherit; width: 100%; margin-top: 4px; padding: 2px; }
+
+  #status { position: fixed; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 6px; background: #ffffffe6;
+    box-shadow: 0 1px 4px #0002; font-variant-numeric: tabular-nums; max-width: calc(100vw - 340px); }
+  #status.err { background: #ffe5e5; color: #8a1010; }
+  #status b { font-weight: 600; }
+  #err { position: fixed; left: 10px; bottom: 52px; width: min(760px, calc(100vw - 340px)); max-height: 38%; overflow: auto; margin: 0;
+    padding: 10px; border-radius: 6px; background: #2b0d0d; color: #ffd7d7; display: none; white-space: pre-wrap;
+    font: 12px/1.4 ui-monospace, Consolas, monospace; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+
+<aside id="panel">
+  <header id="phead"><span>Koperasi Desa Merah Putih</span><span id="pcaret">▾</span></header>
+  <div class="body">
+    <section id="info"><div class="hint">Klik bagian model untuk melihat keterangan.</div></section>
+    <section>
+      <h4>Tampilan</h4>
+      <div class="btns" style="margin-bottom:6px"><button id="btnInterior">Tampak dalam</button></div>
+      <div id="groups"></div>
+    </section>
+    <section>
+      <h4>Potongan</h4>
+      <label class="row"><input type="checkbox" id="cutHOn"> Horizontal (tinggi Z)</label>
+      <div class="slider"><input type="range" id="cutH" min="0.5" max="9" step="0.05" value="9"><output id="cutHv">9.00 m</output></div>
+      <label class="row"><input type="checkbox" id="cutVOn"> Vertikal (Y depan→belakang)</label>
+      <div class="slider"><input type="range" id="cutV" min="0" max="20" step="0.05" value="0"><output id="cutVv">0.00 m</output></div>
+    </section>
+    <section>
+      <h4>Ukuran</h4>
+      <label class="row"><input type="checkbox" id="dimOn"> Ukuran</label>
+      <select id="dimGroup" title="Saring kelompok ukuran"></select>
+    </section>
+    <section>
+      <h4>Sudut pandang</h4>
+      <div class="btns" id="views"></div>
+    </section>
+  </div>
+</aside>
+
+<div id="status">Menunggu build…</div>
+<pre id="err"></pre>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const f2 = (n) => n.toFixed(2);
+// Forma (X, Y, Z-up) → glTF (X, Z, -Y)
+const fv = (a) => new THREE.Vector3(a[0], a[2], -a[1]);
+
+// ---------------------------------------------------------------- renderer / scene
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
+renderer.setClearColor(0x000000, 0);
+
+// Sky dome. Three applies fog after tone mapping/colour conversion, so the horizon colour is written raw
+// (same numbers as the fog colour) to blend seamlessly into the fogged ground.
+const FOG_COLOR = new THREE.Color(0xdbe9f5);
+const sky = new THREE.Mesh(
+  new THREE.SphereGeometry(1000, 32, 16),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false,
+    uniforms: { uHor: { value: FOG_COLOR.clone() }, uTop: { value: new THREE.Color().setRGB(0.20, 0.47, 0.86, THREE.LinearSRGBColorSpace) } },
+    vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform vec3 uHor; uniform vec3 uTop; varying vec3 vDir;
+      void main(){ float h = clamp(normalize(vDir).y, 0.0, 1.0); gl_FragColor = vec4(mix(uHor, uTop, pow(h, 0.45)), 1.0); }`,
+  }));
+sky.renderOrder = -1;
+sky.frustumCulled = false;
+sky.name = '__sky';
+
+const labelRenderer = new CSS2DRenderer({ element: $('labels') });
+
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(FOG_COLOR, 160, 520);
+scene.add(sky);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.2, 1500);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.1;
+controls.maxPolarAngle = Math.PI * 0.499;
+controls.minDistance = 0.5;
+controls.maxDistance = 300;
+
+// Fixed reset view (Forma coords)
+const RESET_VIEW = { position: [-8, -44, 18], target: [15, 10, 3] };
+function setView(v, animate) {
+  const p = fv(v.position), t = fv(v.target);
+  if (!animate) { camera.position.copy(p); controls.target.copy(t); controls.update(); tween = null; return; }
+  tween = { t0: performance.now(), dur: 600, p0: camera.position.clone(), t0v: controls.target.clone(), p1: p, t1: t };
+}
+let tween = null;
+setView(RESET_VIEW, false);
+
+scene.add(new THREE.HemisphereLight(0xbfd8f5, 0x7b7a68, 0.55));
+
+const CENTER = new THREE.Vector3(15, 0, -10);
+const sun = new THREE.DirectionalLight(0xfff2dc, 3.0);
+sun.position.copy(CENTER).add(new THREE.Vector3(26, 38, 30));
+sun.target.position.copy(CENTER);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 26, bottom: -26, near: 1, far: 160 });
+sun.shadow.bias = -0.0002;
+sun.shadow.normalBias = 0.04;
+scene.add(sun, sun.target);
+
+// ---------------------------------------------------------------- procedural textures
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// Tileable value noise, returns Float32Array(size*size) in 0..1
+function vnoise(size, cells, rnd) {
+  const g = new Float32Array(cells * cells);
+  for (let i = 0; i < g.length; i++) g[i] = rnd();
+  const out = new Float32Array(size * size);
+  const s = cells / size;
+  for (let y = 0; y < size; y++) {
+    const fy = y * s, y0 = Math.floor(fy), ty = fy - y0, sy = ty * ty * (3 - 2 * ty), ya = y0 % cells, yb = (y0 + 1) % cells;
+    for (let x = 0; x < size; x++) {
+      const fx = x * s, x0 = Math.floor(fx), tx = fx - x0, sx = tx * tx * (3 - 2 * tx), xa = x0 % cells, xb = (x0 + 1) % cells;
+      const a = g[ya * cells + xa], b = g[ya * cells + xb], c = g[yb * cells + xa], d = g[yb * cells + xb];
+      out[y * size + x] = a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+    }
+  }
+  return out;
+}
+// Each recipe: size px covers `meters` m. pixel(x, y, i, ctx) → [r,g,b] 0..255
+const RECIPES = {
+  keramik: { px: 1024, meters: 0.6, seed: 11, build(px, rnd) {
+    const n1 = vnoise(px, 64, rnd), n2 = vnoise(px, 8, rnd);
+    const tile = px / 2, tone = [rnd(), rnd(), rnd(), rnd()];
+    return (x, y, i) => {
+      const tx = x >= tile ? 1 : 0, ty = y >= tile ? 1 : 0;
+      const lx = x % tile, ly = y % tile;
+      const e = Math.min(lx, tile - 1 - lx, ly, tile - 1 - ly);   // distance to tile edge
+      if (e < 2.6) { const v = 150 + n1[i] * 24; return [v, v - 1, v - 5]; }       // grout ≈ 3 mm
+      if (e < 4.5) { const v = 205 + n1[i] * 20; return [v, v, v - 3]; }           // bevel
+      const v = 232 + tone[ty * 2 + tx] * 10 + (n1[i] - 0.5) * 9 + (n2[i] - 0.5) * 8;
+      return [v, v, v - 2];
+    };
+  } },
+  floor_hardener: { px: 512, meters: 2.0, seed: 21, build(px, rnd) {
+    const n1 = vnoise(px, 4, rnd), n2 = vnoise(px, 24, rnd), n3 = vnoise(px, 128, rnd);
+    return (x, y, i) => { const v = 205 + (n1[i] - 0.5) * 22 + (n2[i] - 0.5) * 14 + (n3[i] - 0.5) * 12; return [v, v, v - 2]; };
+  } },
+  beton: { px: 512, meters: 1.5, seed: 31, build(px, rnd) {
+    const n1 = vnoise(px, 4, rnd), n2 = vnoise(px, 16, rnd), n3 = vnoise(px, 64, rnd), n4 = vnoise(px, 256, rnd);
+    return (x, y, i) => {
+      let v = 190 + (n1[i] - 0.5) * 40 + (n2[i] - 0.5) * 36 + (n3[i] - 0.5) * 30 + (n4[i] - 0.5) * 34;
+      if (n4[i] < 0.07) v -= 40;                                  // pits
+      return [v, v, v - 3];
+    };
+  } },
+  rumput: { px: 512, meters: 1.5, seed: 41, build(px, rnd) {
+    const n1 = vnoise(px, 6, rnd), n2 = vnoise(px, 48, rnd), n3 = vnoise(px, 256, rnd);
+    return (x, y, i) => {
+      const t = 0.35 * n1[i] + 0.35 * n2[i] + 0.3 * n3[i];
+      return [58 + t * 50, 100 + t * 70, 36 + t * 26];
+    };
+  } },
+};
+RECIPES.rabat = { ...RECIPES.beton, seed: 32 };
+const PREFIXES = ['keramik', 'floor_hardener', 'beton', 'rabat', 'rumput'];
+const texCache = new Map();
+function proceduralTexture(kind) {
+  if (texCache.has(kind)) return texCache.get(kind);
+  const r = RECIPES[kind], px = r.px, rnd = mulberry32(r.seed);
+  const px_fn = r.build(px, rnd);
+  const c = document.createElement('canvas'); c.width = c.height = px;
+  const ctx = c.getContext('2d'), img = ctx.createImageData(px, px), d = img.data;
+  for (let y = 0, i = 0; y < px; y++) for (let x = 0; x < px; x++, i++) {
+    const p = px_fn(x, y, i);
+    d[i * 4] = p[0]; d[i * 4 + 1] = p[1]; d[i * 4 + 2] = p[2]; d[i * 4 + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const out = { tex, meters: r.meters };
+  texCache.set(kind, out);
+  return out;
+}
+// Box projection in world space (dominant axis of the flat face normal); GLB UVs are ignored.
+function applyProcedural(mat, kind) {
+  const { tex, meters } = proceduralTexture(kind);
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uProcTex = { value: tex };
+    sh.uniforms.uProcMeters = { value: meters };
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vProcPos;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvProcPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vProcPos;\nuniform sampler2D uProcTex;\nuniform float uProcMeters;')
+      .replace('#include <map_fragment>', `
+        vec3 procN = abs(normalize(cross(dFdx(vProcPos), dFdy(vProcPos))));
+        vec2 procUv = (procN.y >= procN.x && procN.y >= procN.z) ? vProcPos.xz : (procN.x >= procN.z ? vProcPos.zy : vProcPos.xy);
+        diffuseColor *= texture2D(uProcTex, procUv / uProcMeters);`);
+  };
+  mat.customProgramCacheKey = () => 'proc';
+  if (kind === 'rumput') mat.color.set(0xffffff);
+  mat.needsUpdate = true;
+}
+
+// ---------------------------------------------------------------- ground
+const ground = (() => {
+  const { tex } = proceduralTexture('rumput');
+  const t = tex.clone(); t.needsUpdate = true;
+  t.repeat.set(1200 / 12, 1200 / 12);
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200),
+    new THREE.MeshStandardMaterial({ map: t, color: 0xaeb99a, roughness: 1, metalness: 0 }));
+  g.rotation.x = -Math.PI / 2;
+  g.position.set(15, -0.03, -10);
+  g.receiveShadow = true;
+  g.name = '__ground';
+  scene.add(g);
+  return g;
+})();
+
+// LIVE: live.py serves the page on this computer, so poll for new builds.
+// Static hosting (GitHub Pages): load the model once, then stop polling.
+const LIVE = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+
+// ---------------------------------------------------------------- state
+const state = {
+  version: -1,
+  parts: [],           // { name, obj, meshes, box, infoKey, entry, group }
+  model: null,
+  info: { parts: {}, groups: [], dimensions: [], views: [] },
+  infoText: '',
+  hidden: new Set(),   // hidden group ids
+  interior: false,
+  selected: null,      // node name
+  hover: '',
+  lastStatus: null,
+};
+const INTERIOR_GROUPS = ['atap', 'rangka_atap', 'plafond', 'cladding'];
+
+// ---------------------------------------------------------------- info helpers
+function lookupInfo(name) {
+  const P = state.info.parts || {};
+  if (P[name]) return { key: name, entry: P[name] };
+  const stripped = name.replace(/_\d+$/, '');
+  if (stripped !== name && P[stripped]) return { key: stripped, entry: P[stripped] };
+  return { key: null, entry: null };
+}
+function resolveInfoForParts() {
+  for (const p of state.parts) {
+    const r = lookupInfo(p.name);
+    p.infoKey = r.key; p.entry = r.entry; p.group = r.entry?.group ?? null;
+  }
+}
+
+// ---------------------------------------------------------------- clipping
+const planeH = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6);   // keeps y <= h
+const planeV = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e6);   // keeps Forma Y >= c
+const clipPlanes = [planeH, planeV];
+function clipActive() { return $('cutHOn').checked || $('cutVOn').checked; }
+function updateClipping() {
+  planeH.constant = $('cutHOn').checked ? parseFloat($('cutH').value) : 1e6;
+  planeV.constant = $('cutVOn').checked ? -parseFloat($('cutV').value) : 1e6;
+  $('cutHv').textContent = f2(parseFloat($('cutH').value)) + ' m';
+  $('cutVv').textContent = f2(parseFloat($('cutV').value)) + ' m';
+  applySides();
+  refreshHighlight();
+}
+function applySides() {
+  if (!state.model) return;
+  const both = clipActive();
+  state.model.traverse((o) => {
+    if (!o.isMesh) return;
+    const m = o.material;
+    if (m.userData.origSide === undefined) m.userData.origSide = m.side;
+    const side = both ? THREE.DoubleSide : m.userData.origSide;
+    if (m.side !== side) { m.side = side; m.needsUpdate = true; }
+  });
+}
+function pointClipped(p) { return planeH.distanceToPoint(p) < 0 || planeV.distanceToPoint(p) < 0; }
+
+// ---------------------------------------------------------------- model loading
+const loader = new GLTFLoader();
+function prepareMaterial(mesh) {
+  const m = mesh.material;
+  if (m.userData.prepared) return;
+  m.userData.prepared = true;
+  m.clippingPlanes = clipPlanes;
+  m.clipShadows = true;
+  // Shadow pass keeps the default side mapping of the original side, so DoubleSide while clipping does not cause acne.
+  m.shadowSide = m.side === THREE.FrontSide ? THREE.BackSide : m.side === THREE.BackSide ? THREE.FrontSide : THREE.DoubleSide;
+  const name = (m.name || '').toLowerCase();
+  if (m.transparent || name.startsWith('kaca')) { m.transparent = true; m.depthWrite = false; m.userData.glass = true; }
+  const kind = PREFIXES.find((k) => name.startsWith(k));
+  if (kind) applyProcedural(m, kind);
+}
+function disposeModel(root) {
+  root.traverse((o) => {
+    if (o.isMesh) { o.geometry.dispose(); const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m) => m.dispose()); }
+  });
+}
+function buildParts(root) {
+  let top = root;
+  while (top.children.length === 1 && !top.children[0].isMesh && top.children[0].children.length) top = top.children[0];
+  root.updateMatrixWorld(true);
+  const parts = [];
+  for (const obj of top.children) {
+    const meshes = [];
+    obj.traverse((o) => { if (o.isMesh) meshes.push(o); });
+    if (!meshes.length) continue;
+    const box = new THREE.Box3().setFromObject(obj, true);
+    const part = { name: obj.name || '(tanpa nama)', obj, meshes, box, infoKey: null, entry: null, group: null };
+    for (const m of meshes) m.userData.part = part;
+    parts.push(part);
+  }
+  return parts;
+}
+async function loadModel(url) {
+  const gltf = await loader.loadAsync(url);
+  const root = gltf.scene;
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    prepareMaterial(o);
+    o.receiveShadow = true;
+    o.castShadow = !o.material.userData.glass;   // transparent glass does not cast (shadow maps are opaque-only)
+  });
+  return root;
+}
+function swapModel(root) {
+  clearHighlight(true);
+  if (state.model) { scene.remove(state.model); disposeModel(state.model); }
+  state.model = root;
+  scene.add(root);
+  state.parts = buildParts(root);
+  // Ground sits just under the lowest part of the model (the model has its own slab below floor level).
+  ground.position.y = new THREE.Box3().setFromObject(root).min.y - 0.02;
+  resolveInfoForParts();
+  applySides();
+  applyVisibility();
+  rebuildGroupsUI();
+  if (state.selected) {
+    const p = state.parts.find((q) => q.name === state.selected);
+    if (p && p.obj.visible) select(p); else select(null);
+  }
+}
+
+// ---------------------------------------------------------------- visibility / groups
+function applyVisibility() {
+  for (const p of state.parts) p.obj.visible = !(p.group && state.hidden.has(p.group));
+  const sel = state.parts.find((p) => p.name === state.selected);
+  if (sel && !sel.obj.visible) select(null);
+}
+function rebuildGroupsUI() {
+  const box = $('groups');
+  box.textContent = '';
+  const used = new Set(state.parts.map((p) => p.group).filter(Boolean));
+  for (const g of state.info.groups || []) {
+    const lab = document.createElement('label'); lab.className = 'row';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !state.hidden.has(g.id); cb.dataset.gid = g.id;
+    cb.addEventListener('change', () => {
+      if (cb.checked) state.hidden.delete(g.id); else state.hidden.add(g.id);
+      syncInterior(); applyVisibility();
+    });
+    const count = state.parts.filter((p) => p.group === g.id).length;
+    lab.append(cb, document.createTextNode(`${g.label ?? g.id}${used.has(g.id) ? ` (${count})` : ''}`));
+    box.append(lab);
+  }
+  syncInterior();
+}
+function syncGroupChecks() {
+  for (const cb of $('groups').querySelectorAll('input[data-gid]')) cb.checked = !state.hidden.has(cb.dataset.gid);
+}
+function syncInterior() {
+  state.interior = INTERIOR_GROUPS.every((g) => state.hidden.has(g));
+  $('btnInterior').classList.toggle('on', state.interior);
+}
+$('btnInterior').addEventListener('click', () => {
+  if (state.interior) INTERIOR_GROUPS.forEach((g) => state.hidden.delete(g));
+  else INTERIOR_GROUPS.forEach((g) => state.hidden.add(g));
+  syncGroupChecks(); syncInterior(); applyVisibility();
+});
+
+// ---------------------------------------------------------------- selection / info panel
+let highlighted = [];   // [{mesh, orig, clone}]
+let boxHelper = null;
+function clearHighlight(skipBox) {
+  for (const h of highlighted) { h.mesh.material = h.orig; h.clone.dispose(); }
+  highlighted = [];
+  if (boxHelper) { scene.remove(boxHelper); boxHelper.dispose?.(); boxHelper = null; }
+}
+function applyHighlight(part) {
+  for (const mesh of part.meshes) {
+    const orig = mesh.material;
+    const clone = orig.clone();
+    clone.onBeforeCompile = orig.onBeforeCompile;
+    clone.customProgramCacheKey = orig.customProgramCacheKey;
+    clone.userData = { ...orig.userData };
+    clone.emissive = new THREE.Color(0xff7a00);
+    clone.emissiveIntensity = 0.5;
+    mesh.material = clone;
+    highlighted.push({ mesh, orig, clone });
+  }
+  boxHelper = new THREE.Box3Helper(part.box, 0xff7a00);
+  boxHelper.material.depthTest = false;
+  boxHelper.renderOrder = 900;
+  scene.add(boxHelper);
+}
+function refreshHighlight() {
+  const part = state.parts.find((p) => p.name === state.selected);
+  clearHighlight();
+  if (part) applyHighlight(part);
+}
+function select(part) {
+  clearHighlight();
+  state.selected = part ? part.name : null;
+  if (part) applyHighlight(part);
+  renderInfo(part);
+}
+function renderInfo(part) {
+  const el = $('info');
+  if (!part) { el.innerHTML = '<div class="hint">Klik bagian model untuk melihat keterangan.</div>'; return; }
+  const e = part.entry;
+  const size = part.box.getSize(new THREE.Vector3());
+  const min = part.box.min, max = part.box.max;
+  const fmin = [min.x, -max.z, min.y], fmax = [max.x, -min.z, max.y];   // Forma min/max
+  const gl = e?.group ? (state.info.groups || []).find((g) => g.id === e.group) : null;
+  const rows = [];
+  if (e?.ded) rows.push(['DED', e.ded]);
+  if (e?.material) rows.push(['Material', e.material]);
+  if (e?.dims) rows.push(['Dimensi', e.dims]);
+  rows.push(['Node', `<span class="mono">${esc(part.name)}</span>`, true]);
+  rows.push(['Kotak (m)', `<span class="mono">X ${f2(size.x)} × Y ${f2(size.z)} × Z ${f2(size.y)}</span>`, true]);
+  rows.push(['Rentang', `<span class="mono">X ${f2(fmin[0])}…${f2(fmax[0])}<br>Y ${f2(fmin[1])}…${f2(fmax[1])}<br>Z ${f2(fmin[2])}…${f2(fmax[2])}</span>`, true]);
+  el.innerHTML =
+    `<h3>${esc(e?.title ?? part.name)}</h3>` +
+    (gl ? `<div class="grp">${esc(gl.label ?? gl.id)}</div>` : '<div class="grp">&nbsp;</div>') +
+    `<dl>${rows.map(([k, v, raw]) => `<dt>${esc(k)}</dt><dd>${raw ? v : esc(v)}</dd>`).join('')}</dl>` +
+    (e?.desc ? `<p class="desc">${esc(e.desc)}</p>` : (e ? '' : '<p class="desc hint">Tidak ada keterangan di info.json.</p>'));
+}
+
+// ---------------------------------------------------------------- picking
+const raycaster = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+function pick(ev) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const list = [];
+  for (const p of state.parts) if (p.obj.visible) list.push(...p.meshes);
+  const hits = raycaster.intersectObjects(list, false);
+  for (const h of hits) if (!pointClipped(h.point)) return h.object.userData.part;
+  return null;
+}
+let down = null;
+canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!down) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t;
+  down = null;
+  if (moved > 5 || dt > 500) return;
+  select(pick(e));
+});
+let hoverEv = null, hoverQueued = false;
+canvas.addEventListener('pointermove', (e) => {
+  hoverEv = e;
+  if (hoverQueued) return;
+  hoverQueued = true;
+  requestAnimationFrame(() => {
+    hoverQueued = false;
+    if (!hoverEv || down) return;
+    const p = pick(hoverEv);
+    canvas.style.cursor = p ? 'pointer' : 'default';
+    const n = p ? p.name : '';
+    if (n !== state.hover) { state.hover = n; renderStatus(); }
+  });
+});
+canvas.addEventListener('pointerleave', () => { hoverEv = null; if (state.hover) { state.hover = ''; renderStatus(); } });
+
+// ---------------------------------------------------------------- dimensions
+const dimRoot = new THREE.Group();
+scene.add(dimRoot);
+const dimMaterial = new LineMaterial({ color: 0xd62828, linewidth: 2, depthTest: false, transparent: true, worldUnits: false });
+function clearDims() {
+  for (const c of [...dimRoot.children]) {
+    dimRoot.remove(c);
+    c.traverse?.((o) => { if (o.isCSS2DObject) o.element.remove(); if (o.geometry) o.geometry.dispose(); });
+  }
+}
+function rebuildDims() {
+  clearDims();
+  if (!$('dimOn').checked) return;
+  const filter = $('dimGroup').value;
+  const pos = [];
+  const up = new THREE.Vector3(0, 1, 0), ex = new THREE.Vector3(1, 0, 0);
+  const TICK = 0.3;
+  for (const d of state.info.dimensions || []) {
+    if (filter && d.group !== filter) continue;
+    const a = fv(d.a), b = fv(d.b);
+    pos.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    const dir = b.clone().sub(a);
+    if (dir.lengthSq() > 1e-12) {
+      dir.normalize();
+      let t1 = new THREE.Vector3().crossVectors(dir, Math.abs(dir.dot(up)) > 0.95 ? ex : up).normalize();
+      const t2 = new THREE.Vector3().crossVectors(dir, t1).normalize();
+      for (const p of [a, b]) for (const t of [t1, t2]) {
+        const o = t.clone().multiplyScalar(TICK);
+        pos.push(p.x - o.x, p.y - o.y, p.z - o.z, p.x + o.x, p.y + o.y, p.z + o.z);
+      }
+    }
+    const el = document.createElement('div');
+    el.className = 'dimlabel'; el.textContent = d.label ?? '';
+    const lab = new CSS2DObject(el);
+    lab.position.copy(a).add(b).multiplyScalar(0.5);
+    dimRoot.add(lab);
+  }
+  if (pos.length) {
+    const g = new LineSegmentsGeometry(); g.setPositions(pos);
+    const ls = new LineSegments2(g, dimMaterial);
+    ls.frustumCulled = false; ls.renderOrder = 950;
+    dimRoot.add(ls);
+  }
+}
+$('dimOn').addEventListener('change', rebuildDims);
+$('dimGroup').addEventListener('change', rebuildDims);
+function rebuildDimGroupSelect() {
+  const sel = $('dimGroup'), cur = sel.value;
+  const groups = [...new Set((state.info.dimensions || []).map((d) => d.group).filter(Boolean))];
+  sel.textContent = '';
+  sel.append(new Option('Semua kelompok', ''));
+  for (const g of groups) sel.append(new Option(g, g));
+  sel.value = groups.includes(cur) ? cur : '';
+  sel.style.display = groups.length ? '' : 'none';
+}
+
+// ---------------------------------------------------------------- views
+function rebuildViews() {
+  const box = $('views');
+  box.textContent = '';
+  for (const v of state.info.views || []) {
+    const b = document.createElement('button');
+    b.textContent = v.label ?? v.id;
+    b.addEventListener('click', () => setView(v, true));
+    box.append(b);
+  }
+  const r = document.createElement('button');
+  r.textContent = 'Reset';
+  r.addEventListener('click', () => setView(RESET_VIEW, true));
+  box.append(r);
+}
+
+// ---------------------------------------------------------------- info.json
+async function fetchInfoText() {
+  try {
+    const r = await fetch('info.json', { cache: 'no-store' });
+    return r.ok ? await r.text() : '';
+  } catch { return ''; }
+}
+function applyInfoText(text) {
+  state.infoText = text;
+  let j = {};
+  try { j = text ? JSON.parse(text) : {}; } catch (e) { console.warn('info.json tidak valid:', e.message); return false; }
+  state.info = { parts: j.parts || {}, groups: j.groups || [], dimensions: j.dimensions || [], views: j.views || [] };
+  resolveInfoForParts();
+  applyVisibility();
+  rebuildGroupsUI();
+  rebuildDimGroupSelect();
+  rebuildDims();
+  rebuildViews();
+  const sel = state.parts.find((p) => p.name === state.selected);
+  renderInfo(sel || null);
+  return true;
+}
+
+// ---------------------------------------------------------------- status
+function renderStatus() {
+  const s = state.lastStatus, el = $('status');
+  if (!s) return;
+  el.classList.toggle('err', !s.ok);
+  const hov = state.hover ? ` · Sorot: <b>${esc(state.hover)}</b>` : '';
+  el.innerHTML = s.ok
+    ? `v<b>${s.version}</b> · ${esc(s.time)} · ${s.ms} ms · ${state.parts.length} bagian${hov}`
+    : `v<b>${s.version}</b> · ${esc(s.time)} · build gagal, model lama tetap tampil · ${state.parts.length} bagian${hov}`;
+}
+
+// ---------------------------------------------------------------- poll loop
+let polling = false;
+async function poll() {
+  if (polling) return;
+  polling = true;
+  try {
+    const s = await (await fetch('status.json', { cache: 'no-store' })).json();
+    if (s.version !== state.version) {
+      state.version = s.version;
+      state.lastStatus = s;
+      if (s.ok) {
+        try {
+          const [root, text] = await Promise.all([loadModel(`${s.model}?v=${s.version}`), fetchInfoText()]);
+          if (text !== state.infoText) applyInfoText(text);   // before swap so groups/info are ready
+          swapModel(root);
+          $('err').style.display = 'none';
+        } catch (e) {
+          console.error(e);
+          state.lastStatus = { ...s, ok: false };
+          $('err').textContent = `Gagal memuat ${s.model}: ${e.message}`; $('err').style.display = 'block';
+          if (!LIVE) state.version = -1;   // static: no later build arrives, so retry this one
+        }
+      } else {
+        $('err').textContent = s.output || '(tidak ada keluaran)'; $('err').style.display = 'block';
+      }
+      renderStatus();
+    } else {
+      const text = await fetchInfoText();
+      if (text && text !== state.infoText) applyInfoText(text);
+    }
+  } catch (e) {
+    $('status').classList.add('err'); $('status').textContent = LIVE ? 'Server live.py tidak menjawab' : 'status.json tidak dapat dimuat';
+    state.version = -1;   // force a reload once the server is back
+  } finally {
+    polling = false;
+    if (LIVE) setTimeout(poll, 700);
+    else if (state.version === -1) setTimeout(poll, 5000);   // static: retry only until the first load
+  }
+}
+
+// ---------------------------------------------------------------- UI wiring
+$('phead').addEventListener('click', () => {
+  const c = $('panel').classList.toggle('collapsed');
+  $('pcaret').textContent = c ? '▸' : '▾';
+});
+for (const [on, sl] of [['cutHOn', 'cutH'], ['cutVOn', 'cutV']]) {
+  $(on).addEventListener('change', updateClipping);
+  $(sl).addEventListener('input', () => { $(on).checked = true; updateClipping(); });
+}
+updateClipping();
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  labelRenderer.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  dimMaterial.resolution.set(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
+  dimMaterial.linewidth = 2 * renderer.getPixelRatio();
+}
+window.addEventListener('resize', resize);
+resize();
+
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+renderer.setAnimationLoop(() => {
+  if (tween) {
+    const k = Math.min(1, (performance.now() - tween.t0) / tween.dur), e = ease(k);
+    camera.position.lerpVectors(tween.p0, tween.p1, e);
+    controls.target.lerpVectors(tween.t0v, tween.t1, e);
+    if (k >= 1) tween = null;
+  }
+  controls.update();
+  sky.position.copy(camera.position);
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+});
+
+// Debug/test hook (read-only access)
+window.__viewer = { state, scene, camera, controls, renderer, THREE, planeH, planeV, pick, applyProcedural, ground };
+
+poll();
+</script>
+</body>
+</html>
